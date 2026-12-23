@@ -8,16 +8,16 @@ import kotlinx.serialization.Serializable
  * @author Heba Hijazi
  */
 @Serializable
-object TodayRoute
+object TodayDestination
 
 @Serializable
-object HabitsRoute
+object HabitsDestination
 
 @Serializable
-object StatsRoute
+object StatsDestination
 
 @Serializable
-data class AddEditRoute(val habitId: Int? = null)
+data class AddEditDestination(val habitId: Int? = null)
 
 @Serializable
-data class DetailsRoute(val habitId: Int)
+data class DetailsDestination(val habitId: Int)

@@ -13,13 +13,16 @@ data class HabitsUiState(
     val completedToday: Int
         get() = habits.count { it.completedToday }
 
-    val averageCompletion: Int
-        get() = if (habits.isEmpty()) 0 else habits.sumOf { it.completionRate } / habits.size
-
-    val mostConsistent: Habit?
-        get() = habits.maxByOrNull { it.completionRate }
-
-    val bestStreak: Int
-        get() = habits.maxOfOrNull { it.bestStreak } ?: 0
+    fun statsFor(period: StatsPeriod): StatsSummary {
+        val rates = habits
+            .map { HabitRate(it.id, it.name, period.sampleRate(it.completionRate)) }
+            .sortedByDescending { it.percent }
+        return StatsSummary(
+            completionRate = if (rates.isEmpty()) 0 else rates.sumOf { it.percent } / rates.size,
+            mostConsistent = rates.firstOrNull()?.name.orEmpty(),
+            habitsCompleted = rates.sumOf { it.percent * period.days / 100 },
+            bestStreak = habits.maxOfOrNull { it.bestStreak } ?: 0,
+            perHabit = rates
+        )
+    }
 }
-
