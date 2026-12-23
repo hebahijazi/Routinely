@@ -19,5 +19,11 @@ data class Habit(
 ) {
     val lastSevenDays: List<DayStatus>
         get() = previousDays + if (completedToday) DayStatus.DONE else DayStatus.TODAY
-}
 
+    val scheduleText: String
+        get() = if (repeatDays.size == HabitOptions.weekDays.size) {
+            "Every day"
+        } else {
+            repeatDays.joinToString(", ")
+        }
+}

@@ -63,7 +63,7 @@ fun HabitListCard(
     HabitCardSurface(onClick = onClick, modifier = modifier) {
         HabitInfo(
             title = habit.name,
-            subtitle = "${habit.category} · ${scheduleLabel(habit.repeatDays)}",
+            subtitle = "${habit.category} · ${habit.scheduleText}",
             modifier = Modifier.weight(1f)
         )
         StreakBadge(days = habit.currentStreak)
@@ -125,6 +125,3 @@ private fun CheckCircle(checked: Boolean) {
         }
     }
 }
-
-private fun scheduleLabel(days: List<String>): String =
-    if (days.size == 7) "Every day" else days.joinToString(", ")

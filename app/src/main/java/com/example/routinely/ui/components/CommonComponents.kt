@@ -37,7 +37,7 @@ import com.example.routinely.ui.theme.Flame
 import com.example.routinely.ui.theme.RoutinelyTheme
 
 /**
- * Top bar with a back button, a title and optional action icons.
+ * Top bar with a back button, a title, an optional subtitle and optional action icons.
  *
  * @author Heba Hijazi
  */
@@ -46,6 +46,7 @@ fun AppTopBar(
     title: String,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    subtitle: String? = null,
     actions: @Composable () -> Unit = {}
 ) {
     Row(
@@ -69,12 +70,20 @@ fun AppTopBar(
                 modifier = Modifier.size(20.dp)
             )
         }
-        Text(
-            text = title,
-            style = MaterialTheme.typography.titleLarge,
-            color = MaterialTheme.colorScheme.onPrimaryContainer,
-            modifier = Modifier.weight(1f)
-        )
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleLarge,
+                color = MaterialTheme.colorScheme.onPrimaryContainer
+            )
+            if (subtitle != null) {
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
         actions()
     }
 }
@@ -262,6 +271,7 @@ private fun CommonComponentsPreview() {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.padding(16.dp)) {
             AppTopBar(
                 title = "Read 10 pages",
+                subtitle = "Study · Every day",
                 onBack = {},
                 actions = {
                     AppIconButton(R.drawable.ic_edit, "Edit", {})
