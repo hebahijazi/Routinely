@@ -24,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.routinely.R
 import com.example.routinely.ui.theme.RoutinelyTheme
 
@@ -54,7 +55,7 @@ fun AppBottomBar(
         shadowElevation = 8.dp
     ) {
         Row(
-            modifier = Modifier.height(68.dp),
+            modifier = Modifier.height(64.dp),
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -87,7 +88,7 @@ private fun BottomBarButton(
         if (selected) {
             Box(
                 modifier = Modifier
-                    .size(40.dp)
+                    .size(34.dp)
                     .background(MaterialTheme.colorScheme.primaryContainer, CircleShape),
                 contentAlignment = Alignment.Center
             ) {
@@ -95,12 +96,12 @@ private fun BottomBarButton(
                     painter = painterResource(item.iconRes),
                     contentDescription = item.label,
                     tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(22.dp)
+                    modifier = Modifier.size(19.dp)
                 )
             }
             Text(
                 text = item.label,
-                style = MaterialTheme.typography.labelMedium,
+                style = MaterialTheme.typography.labelMedium.copy(fontSize = 10.sp, lineHeight = 12.sp),
                 color = MaterialTheme.colorScheme.primary
             )
         } else {
@@ -108,7 +109,7 @@ private fun BottomBarButton(
                 painter = painterResource(item.iconRes),
                 contentDescription = item.label,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.size(24.dp)
+                modifier = Modifier.size(22.dp)
             )
         }
     }
